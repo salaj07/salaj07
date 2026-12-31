@@ -27,4 +27,6 @@
 
 </details>
 
-### Want to build something together? Write to me at [salaj9877@gmail.com](mailto:salaj9877@gmail.com)
+## Want to build something together?
+
+<a href="mailto:salaj9877@gmail.com"><img src="assets/email.svg" width="49%" alt="Email me at salaj9877@gmail.com"></a> <a href="https://www.linkedin.com/in/salaj-anjane-1a52a3211"><img src="assets/linkedin.svg" width="49%" alt="Salaj Anjane on LinkedIn"></a>

@@ -1,4 +1,4 @@
-"""Draws the README artwork: desk.svg, stack.svg and one window per project.
+"""Draws the README artwork: desk.svg, stack.svg, email.svg, linkedin.svg and one window per project.
 
 Text is Anek Latin (Ek Type, SIL Open Font License), converted to outlines so it
 looks the same everywhere. Usage: python make_art.py FONT_DIR OUTPUT_DIR
@@ -249,5 +249,32 @@ def stack():
          f'<radialGradient id="halo"><stop offset="0" stop-color="{LAMP}" stop-opacity=".22"/><stop offset="1" stop-color="{LAMP}" stop-opacity="0"/></radialGradient>', b)
 
 
-for draw in (desk, lexshift, iterix, interleet, club, stack):
+def contact(name, title, line, css, scene):
+    """Something on the desk to click. The object sits left of x = 170."""
+    W, H = 480, 190
+    defs = ('<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3d50"/><stop offset="1" stop-color="#3d2443"/></linearGradient>'
+            f'<radialGradient id="pool"><stop offset="0" stop-color="{LAMP}" stop-opacity=".3"/><stop offset="1" stop-color="{LAMP}" stop-opacity="0"/></radialGradient>')
+    b = [rect(0, 0, W, H, "url(#wood)"), '<ellipse cx="104" cy="98" rx="190" ry="120" fill="url(#pool)"/>'] + scene
+    b += [NAME.path(title, 196, 94, 35, PAPER), TEXT.path(line, 196, 128, 26, "#e3cfd6")]
+    save(name, W, H, f"{title}: {line}", css, defs, b, 18)
+
+
+def email():
+    s = ['<ellipse cx="104" cy="166" rx="74" ry="7" fill="#15132f" opacity=".35"/>', poly([(36, 84), (104, 34), (172, 84)], "#c98a3c")]
+    s.append('<g class="letter">' + rect(50, 34, 108, 100, PAPER, 4) + rect(64, 48, 46, 7, GLOW, 3.5) + rect(64, 63, 80, 5, "#d8c6ab", 2.5) + rect(64, 75, 66, 5, "#d8c6ab", 2.5) + "</g>")
+    s += [f'<path d="M36 84L104 132L172 84V156Q172 164 164 164H44Q36 164 36 156Z" fill="{LAMP}"/>', stroke("M40 161L88 121M168 161L120 121", "#e2a54c", 3), circle(104, 134, 12, GLOW)]
+    css = ".letter{animation:letter 7s infinite}@keyframes letter{0%,8%{transform:translateY(30px);animation-timing-function:cubic-bezier(.23,1,.32,1)}18%,92%{transform:none;animation-timing-function:cubic-bezier(.77,0,.175,1)}100%{transform:translateY(30px)}}"
+    contact("email", "Email me", "salaj9877@gmail.com", css, s)
+
+
+def linkedin():
+    blue = "#3f8fe0"
+    s = ['<ellipse cx="104" cy="174" rx="54" ry="6" fill="#15132f" opacity=".35"/>', '<g transform="rotate(-5 104 96)">', rect(62, 18, 84, 154, INK, 13), rect(68, 25, 72, 140, "#3b3470", 8), rect(93, 30, 22, 4, INK, 2)]
+    s += [rect(81, 48, 46, 46, blue, 9), NAME.path("in", 104, 83, 36, PAPER, "middle"), rect(80, 108, 48, 6, PAPER, 3), rect(86, 121, 36, 5, "#a79fd6", 2.5), rect(80, 138, 48, 14, blue, 7), "</g>"]
+    s.append('<g class="ping">' + rect(126, 22, 44, 28, MINT, 9) + poly([(134, 46), (130, 60), (148, 48)], MINT) + "".join(circle(x, 36, 3, INK) for x in (138, 148, 158)) + "</g>")
+    css = ".ping{transform-box:fill-box;transform-origin:10% 100%;animation:ping 7s infinite}@keyframes ping{0%,24%{opacity:0;transform:scale(.9);animation-timing-function:cubic-bezier(.23,1,.32,1)}29%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}"
+    contact("linkedin", "LinkedIn", "Salaj Anjane", css, s)
+
+
+for draw in (desk, lexshift, iterix, interleet, club, stack, email, linkedin):
     draw()
