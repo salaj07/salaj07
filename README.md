@@ -1,46 +1,25 @@
-<div>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-    <img src="assets/header-light.svg" width="880" alt="Salaj Anjane, MERN stack and AI developer">
-  </picture>
-</div>
+<a href="https://github.com/salaj07?tab=repositories"><img src="assets/desk.svg" width="100%" alt="A desk at night in Indore, with a laptop, chai, a game controller and headphones. In the city outside, lit apartment windows spell SALAJ."></a>
 
-I'm a MERN stack and AI developer from Indore, India. I build web apps with MongoDB, Express, React and Node.js, and AI features with Python, FastAPI, LangChain and vector search. Recent work includes a legal document converter, a vector database written from scratch, and several team products.
+**I'm Salaj, a MERN stack and AI developer in Indore.** I build web apps with React and Node.js, and AI tools with Python and FastAPI. Mostly late at night, with chai on the desk and music on.
 
-I'm open to collaborating. The best way to reach me is [salaj9877@gmail.com](mailto:salaj9877@gmail.com).
+Click a window to see what I've been working on.
 
-## Projects
+<a href="https://github.com/salaj07/LexShift"><img src="assets/lexshift.svg" width="49%" alt="LexShift: updates Indian legal papers from the old penal code to the new one"></a> <a href="https://github.com/salaj07/vectorDB"><img src="assets/vectorforge.svg" width="49%" alt="VectorForge: a vector database written from scratch in Python"></a> <a href="https://interleet.sharexpress.in"><img src="assets/interleet.svg" width="49%" alt="InterLeet: a live site for practising tech interviews"></a> <a href="https://medicaps.chaoscomputerclub.in"><img src="assets/club.svg" width="49%" alt="Chaos Computer Club India: contests and member portal for the Medi-Caps chapter"></a>
 
-### [LexShift](https://github.com/salaj07/LexShift)
+And this is my stack.
 
-Converts Indian legal documents from the old penal code (IPC) to the new one (BNS). Upload a PDF, scans included, and get back a formatted document with its section references updated. Conversion runs in a background queue, and progress streams to the browser at each stage.
+<img src="assets/stack.svg" width="100%" alt="Three stacks of books. MongoDB, Express, React and Node.js. LangChain, Gemini, FastAPI and Python. TypeScript, Redis, AWS S3 and Docker.">
 
-`React` `Node.js` `MongoDB` `Redis` `BullMQ` `Socket.IO` `AWS S3` `Gemini`
+<details>
+<summary><b>What I did on the team projects</b></summary>
+<br>
 
-### [VectorForge](https://github.com/salaj07/vectorDB)
+**InterLeet:** face sign-in with DeepFace and Pinecone, resume parsing, the full-screen contest workspace and the leaderboard. [See the code](https://github.com/sharexpress/interleet.sharexpress.in).
 
-A vector database in Python and NumPy, with no search library underneath. It has exact, IVF and HNSW indexes, a recall benchmark to compare them, and a REST API. A semantic cache reuses earlier LLM answers when a new question is close enough.
+**Chaos Computer Club India:** moved the portal to shadcn/ui, reworked the contest hub and leaderboard, and raised text contrast to WCAG AA. [See my merged pull requests](https://github.com/search?q=org%3Achaoscomputerclub+author%3Asalaj07+is%3Apr+is%3Amerged&type=pullrequests).
 
-`Python` `NumPy` `FastAPI` `Gemini`
+**[Iterix](https://github.com/salaj07/Iterix):** Google sign-in, invitations, comments and notifications for a project management app.
 
-## Team work
+</details>
 
-**[Chaos Computer Club India](https://medicaps.chaoscomputerclub.in)**, member portal for the Medi-Caps chapter. I moved its modals, navigation and portal pages to shadcn/ui, reworked the contest hub and leaderboard, and raised text contrast to WCAG AA. See my [merged pull requests](https://github.com/search?q=org%3Achaoscomputerclub+author%3Asalaj07+is%3Apr+is%3Amerged&type=pullrequests).
-
-**[InterLeet](https://interleet.sharexpress.in)**, a platform for practising technical interviews. I worked on face sign-in with FastAPI, DeepFace and Pinecone, plus resume parsing, the full-screen contest workspace and the leaderboard. The [code is public](https://github.com/sharexpress/interleet.sharexpress.in).
-
-**[Iterix](https://github.com/salaj07/Iterix)**, project management with Kanban boards, sprints and role-based access. I worked on Google sign-in, invitations, comments and notifications.
-
-## Tools
-
-| Area | What I use |
-| :-- | :-- |
-| MERN | MongoDB, Express, React, Node.js |
-| Languages | JavaScript, TypeScript, Python |
-| AI | LangChain, Gemini, Pinecone, DeepFace, MCP |
-| Backend | FastAPI, Socket.IO, BullMQ, Redis |
-| Frontend | Tailwind CSS, shadcn/ui, Redux Toolkit, GSAP |
-| Infrastructure | Docker, AWS S3, Vercel, GitHub Actions |
-
-Currently learning Next.js and system design.
+Want to build something together? Write to me at **[salaj9877@gmail.com](mailto:salaj9877@gmail.com)**.
