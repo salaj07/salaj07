@@ -2,9 +2,8 @@
 
 Text is Anek Latin (Ek Type, SIL Open Font License), converted to outlines so it
 looks the same everywhere. Usage: python make_art.py FONT_DIR OUTPUT_DIR
-FONT_DIR holds title.ttf, text.ttf and book.ttf, cut from the variable font.
+FONT_DIR holds title.ttf, narrow.ttf, text.ttf and book.ttf, cut from the variable font.
 """
-import math
 import random
 import sys
 
@@ -43,7 +42,7 @@ class Face:
         return f'<path fill="{fill}" d="{pen.getCommands()}"/>'
 
 
-TITLE, TEXT, BOOK = Face("title"), Face("text"), Face("book")
+TITLE, NARROW, TEXT, BOOK = Face("title"), Face("narrow"), Face("text"), Face("book")
 
 
 def rect(x, y, w, h, fill, r=0, extra=""):
@@ -169,9 +168,9 @@ def desk():
     save("desk", W, H, "A desk at night in Indore. In the city outside, lit apartment windows spell SALAJ.", css, defs, b)
 
 
-def window(name, title, line, light, drape, css, scene, size=37):
+def window(name, title, line, light, drape, css, scene, face=TITLE, size=47):
     """One lit window in a night-time wall. The scene is drawn in a 400 x 200 box."""
-    W, H = 480, 330
+    W, H = 480, 352
     b = [rect(0, 0, W, H, NIGHT)]
     defs = f'<radialGradient id="halo"><stop offset="0" stop-color="{light}" stop-opacity=".38"/><stop offset=".55" stop-color="{light}" stop-opacity=".16"/><stop offset="1" stop-color="{light}" stop-opacity="0"/></radialGradient>'
     b += ['<ellipse cx="240" cy="130" rx="330" ry="200" fill="url(#halo)"/>',
@@ -180,7 +179,7 @@ def window(name, title, line, light, drape, css, scene, size=37):
     for flip in ("", ' transform="matrix(-1 0 0 1 480 0)"'):
         b.append(f'<g{flip}><path d="M40 30H92Q90 104 58 136Q66 186 72 230H40Z" fill="{drape}"/><path d="M54 30Q56 96 47 134M72 30Q72 92 54 132M50 144Q52 190 50 230M60 146Q63 190 62 230" fill="none" stroke="{INK}" stroke-width="2" opacity=".22"/><rect x="38" y="131" width="24" height="8" rx="4" fill="{PAPER}"/></g>')
     b += [rect(36, 24, 408, 7, "#4a3f86", 3), rect(18, 238, 444, 13, "#4a3f86", 3), rect(18, 238, 444, 3, "#6a5db0", 2)]
-    b += [TITLE.path(title, 24, 289, size, PAPER), TEXT.path(line, 24, 317, 24, "#cfc7ee")]
+    b += [face.path(title, 24, 298, size, PAPER), TEXT.path(line, 24, 336, 31, "#d9d2f3")]
     save(name, W, H, f"{title}: {line}", css, defs, b, 18)
 
 
@@ -192,41 +191,22 @@ def lexshift():
     css = (".old{opacity:0;animation:old 7s infinite}.new{transform-box:fill-box;transform-origin:center;animation:new 7s infinite}"
            "@keyframes old{0%,30%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}"
            "@keyframes new{0%,32%{opacity:0;transform:scale(1.25);animation-timing-function:cubic-bezier(.23,1,.32,1)}37%,92%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}")
-    window("lexshift", "LexShift", "Updates legal papers to the new code", LAMP, "#e2953f", css, s)
+    window("lexshift", "LexShift", "Updates old legal papers", LAMP, "#e2953f", css, s)
 
 
-def vectorforge():
-    for seed in range(4000):
-        r, pts, tries = random.Random(seed), [], 0
-        while len(pts) < 26 and tries < 5000:
-            tries += 1
-            p = (r.uniform(66, 334), r.uniform(20, 180))
-            if all(math.dist(p, q) > 33 for q in pts):
-                pts.append(p)
-        near = lambda i: sorted((j for j in range(len(pts)) if j != i), key=lambda j: math.dist(pts[i], pts[j]))[:3]
-        edges = {tuple(sorted((i, j))) for i in range(len(pts)) for j in near(i) if math.dist(pts[i], pts[j]) < 84}
-        adj = {i: [a + b - i for a, b in edges if i in (a, b)] for i in range(len(pts))}
-        q = (318, 44)
-        cur = min(range(len(pts)), key=lambda i: math.dist(pts[i], (74, 172)))
-        path = [cur]
-        while adj[cur]:
-            n = min(adj[cur], key=lambda i: math.dist(pts[i], q))
-            if math.dist(pts[n], q) >= math.dist(pts[cur], q):
-                break
-            cur = n
-            path.append(cur)
-        if len(pts) >= 23 and 6 <= len(path) <= 9 and cur == min(range(len(pts)), key=lambda i: math.dist(pts[i], q)):
-            break
-    s = [stroke("".join(f"M{pts[a][0]:.0f} {pts[a][1]:.0f}L{pts[b][0]:.0f} {pts[b][1]:.0f}" for a, b in sorted(edges)), "#3d9488", 2, 'opacity=".55"')]
-    s += [circle(x, y, 5, "#1d5a58") for x, y in pts]
-    css = ""
-    for k, i in enumerate(path):
-        (x, y), last, t = pts[i], k == len(path) - 1, 6 + k * 4
-        css += f".h{k}{{animation:h{k} 8s infinite}}@keyframes h{k}{{0%,{t}%{{opacity:0}}{t + 4}%,92%{{opacity:1}}97%,100%{{opacity:0}}}}"
-        line = stroke(f"M{pts[path[k-1]][0]:.0f} {pts[path[k-1]][1]:.0f}L{x:.0f} {y:.0f}", "#c2452f", 5) if k else ""
-        ring = circle(x, y, 15, MINT, 'stroke="#c2452f" stroke-width="4"') if last else ""
-        s.append(f'<g class="h{k}">{line}{ring}{circle(x, y, 7, "#c2452f")}</g>')
-    window("vectorforge", "VectorForge", "A vector database from scratch", MINT, "#3fa896", css, s)
+def iterix():
+    dark, ease = "#1d5a58", "animation-timing-function:cubic-bezier(.77,0,.175,1)"
+    s = []
+    for x, head, notes in ((70, GLOW, ((44, LAMP), (134, PAPER))), (160, LAMP, ((44, PAPER),)), (250, "#4f9d69", ((44, SKY),))):
+        s += [rect(x, 12, 80, 180, dark, 8), rect(x + 10, 24, 34, 8, head, 4)]
+        for y, c in notes:
+            s += [rect(x + 8, y, 64, 38, c, 5), rect(x + 16, y + 11, 42, 5, INK, 2.5, 'opacity=".55"'), rect(x + 16, y + 22, 28, 5, INK, 2.5, 'opacity=".3"')]
+    # one task is dragged from the first column to the last, then ticked off
+    s.append('<g class="task">' + rect(258, 89, 64, 38, PAPER, 5, 'stroke="#c2452f" stroke-width="3"') + rect(266, 100, 30, 5, INK, 2.5, 'opacity=".55"') + rect(266, 111, 22, 5, INK, 2.5, 'opacity=".3"')
+             + '<g class="tick">' + circle(309, 108, 9, "#4f9d69") + stroke("M304.500 108.500L308 112L314 104.500", PAPER, 3) + "</g></g>")
+    css = (f".task{{animation:task 8s infinite}}@keyframes task{{0%,14%{{transform:translate(-180px,0);{ease}}}26%,40%{{transform:translate(-90px,0);{ease}}}52%,94%{{transform:none;opacity:1}}97%{{transform:none;opacity:0}}98%{{transform:translate(-180px,0);opacity:0}}100%{{transform:translate(-180px,0);opacity:1}}}}"
+           ".tick{transform-box:fill-box;transform-origin:center;animation:tick 8s infinite}@keyframes tick{0%,54%{opacity:0;transform:scale(.6);animation-timing-function:cubic-bezier(.23,1,.32,1)}59%,98%{opacity:1;transform:none}99%,100%{opacity:0;transform:scale(.6)}}")
+    window("iterix", "Iterix", "Team boards from my internship", MINT, "#3fa896", css, s)
 
 
 def interleet():
@@ -249,7 +229,7 @@ def club():
         s.append(f'<g class="up u{i}">{rect(x, 200 - h, 80, h + 2, c)}{TITLE.path(n, x + 40, 200 - h + 46, 40, PAPER, "middle")}</g>')
     css += ".cup{animation:cup 9s infinite}@keyframes cup{0%,33%{opacity:0;transform:translateY(-14px);animation-timing-function:cubic-bezier(.23,1,.32,1)}39%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}"
     s.append('<g class="cup">' + stroke("M178 34H166Q166 54 184 54M218 34H230Q230 54 212 54", "#a3571f", 5) + '<path d="M176 24H220V38Q220 60 198 60Q176 60 176 38Z" fill="#ffcf73"/>' + rect(194, 58, 8, 10, "#ffcf73") + rect(182, 67, 32, 8, "#a3571f", 2) + "</g>")
-    window("club", "Chaos Computer Club India", "Contests for our campus chapter", SKY, "#6d78d6", css, s, 31)
+    window("club", "Chaos Computer Club India", "Contests for our campus club", SKY, "#6d78d6", css, s, NARROW, 42)
 
 
 def stack():
@@ -263,11 +243,11 @@ def stack():
         b.append(f'<ellipse cx="{cx}" cy="226" rx="156" ry="7" fill="{INK}" opacity=".6"/>')
         for i, (name, w, dx, c, ink) in enumerate(pile):
             y, x = 224 - (4 - i) * 47, cx - w / 2 + dx
-            b += [rect(x, y, w, 46, c, 5), rect(x + 14, y, 6, 46, ink, 0, 'opacity=".28"'), rect(x + w - 20, y, 6, 46, ink, 0, 'opacity=".28"'), rect(x, y + 41, w, 5, INK, 3, 'opacity=".16"'), BOOK.path(name, x + w / 2, y + 33, 29, ink, "middle")]
+            b += [rect(x, y, w, 46, c, 5), rect(x + 14, y, 6, 46, ink, 0, 'opacity=".28"'), rect(x + w - 20, y, 6, 46, ink, 0, 'opacity=".28"'), rect(x, y + 41, w, 5, INK, 3, 'opacity=".16"'), BOOK.path(name, x + w / 2, y + 35, 35, ink, "middle")]
     b += [rect(0, 224, W, 14, "#8a5560"), rect(0, 224, W, 3, "#b57a7c"), rect(0, 238, W, 24, INK, 0, 'opacity=".35"')]
     save("stack", W, H, "Books stacked on a shelf: MongoDB, Express, React, Node.js, LangChain, Gemini, FastAPI, Python, TypeScript, Redis, AWS S3 and Docker", "",
          f'<radialGradient id="halo"><stop offset="0" stop-color="{LAMP}" stop-opacity=".22"/><stop offset="1" stop-color="{LAMP}" stop-opacity="0"/></radialGradient>', b)
 
 
-for draw in (desk, lexshift, vectorforge, interleet, club, stack):
+for draw in (desk, lexshift, iterix, interleet, club, stack):
     draw()

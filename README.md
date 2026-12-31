@@ -1,25 +1,26 @@
 <a href="https://github.com/salaj07?tab=repositories"><img src="assets/desk.svg" width="100%" alt="A desk at night in Indore, with a laptop, chai, a game controller and headphones. In the city outside, lit apartment windows spell SALAJ."></a>
 
-**I'm Salaj, a MERN stack and AI developer in Indore.** I build web apps with React and Node.js, and AI tools with Python and FastAPI. Mostly late at night, with chai on the desk and music on.
+# I'm Salaj, a MERN stack and AI developer
 
-Click a window to see what I've been working on.
+### I build web apps with React and Node.js, and AI tools with Python and FastAPI. Mostly late at night in Indore, with chai on the desk and music on.
 
-<a href="https://github.com/salaj07/LexShift"><img src="assets/lexshift.svg" width="49%" alt="LexShift: updates Indian legal papers from the old penal code to the new one"></a> <a href="https://github.com/salaj07/vectorDB"><img src="assets/vectorforge.svg" width="49%" alt="VectorForge: a vector database written from scratch in Python"></a> <a href="https://interleet.sharexpress.in"><img src="assets/interleet.svg" width="49%" alt="InterLeet: a live site for practising tech interviews"></a> <a href="https://medicaps.chaoscomputerclub.in"><img src="assets/club.svg" width="49%" alt="Chaos Computer Club India: contests and member portal for the Medi-Caps chapter"></a>
+## Click a window to see my work
 
-And this is my stack.
+<a href="https://github.com/salaj07/LexShift"><img src="assets/lexshift.svg" width="49%" alt="LexShift: updates Indian legal papers from the old penal code to the new one"></a> <a href="https://github.com/salaj07/Iterix"><img src="assets/iterix.svg" width="49%" alt="Iterix: a project management app with task boards, from my internship"></a> <a href="https://interleet.sharexpress.in"><img src="assets/interleet.svg" width="49%" alt="InterLeet: a live site for practising tech interviews"></a> <a href="https://medicaps.chaoscomputerclub.in"><img src="assets/club.svg" width="49%" alt="Chaos Computer Club India: contests and member portal for the Medi-Caps chapter"></a>
+
+## My stack
 
 <img src="assets/stack.svg" width="100%" alt="Three stacks of books. MongoDB, Express, React and Node.js. LangChain, Gemini, FastAPI and Python. TypeScript, Redis, AWS S3 and Docker.">
 
 <details>
-<summary><b>What I did on the team projects</b></summary>
-<br>
+<summary><h3>What I did on the team projects</h3></summary>
+
+**Iterix:** my internship project. I added the first backend, then worked on Google sign-in, invitations, comments and notifications. [See the code](https://github.com/salaj07/Iterix).
 
 **InterLeet:** face sign-in with DeepFace and Pinecone, resume parsing, the full-screen contest workspace and the leaderboard. [See the code](https://github.com/sharexpress/interleet.sharexpress.in).
 
 **Chaos Computer Club India:** moved the portal to shadcn/ui, reworked the contest hub and leaderboard, and raised text contrast to WCAG AA. [See my merged pull requests](https://github.com/search?q=org%3Achaoscomputerclub+author%3Asalaj07+is%3Apr+is%3Amerged&type=pullrequests).
 
-**[Iterix](https://github.com/salaj07/Iterix):** Google sign-in, invitations, comments and notifications for a project management app.
-
 </details>
 
-Want to build something together? Write to me at **[salaj9877@gmail.com](mailto:salaj9877@gmail.com)**.
+### Want to build something together? Write to me at [salaj9877@gmail.com](mailto:salaj9877@gmail.com)
