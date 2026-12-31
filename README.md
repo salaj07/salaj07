@@ -12,6 +12,10 @@
 
 <img src="assets/stack.svg" width="100%" alt="Three stacks of books. MongoDB, Express, React and Node.js. LangChain, Gemini, FastAPI and Python. TypeScript, Redis, AWS S3 and Docker.">
 
+## A snake eats my contributions
+
+<img src="https://raw.githubusercontent.com/salaj07/salaj07/output/github-contribution-grid-snake.svg" width="100%" alt="My GitHub contribution graph as lit windows, with a snake eating them one by one.">
+
 <details>
 <summary><h3>What I did on the team projects</h3></summary>
 
