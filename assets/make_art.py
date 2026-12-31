@@ -2,7 +2,7 @@
 
 Text is Anek Latin (Ek Type, SIL Open Font License), converted to outlines so it
 looks the same everywhere. Usage: python make_art.py FONT_DIR OUTPUT_DIR
-FONT_DIR holds title.ttf, narrow.ttf, text.ttf and book.ttf, cut from the variable font.
+FONT_DIR holds title.ttf, name.ttf, text.ttf and book.ttf, cut from the variable font.
 """
 import random
 import sys
@@ -42,7 +42,7 @@ class Face:
         return f'<path fill="{fill}" d="{pen.getCommands()}"/>'
 
 
-TITLE, NARROW, TEXT, BOOK = Face("title"), Face("narrow"), Face("text"), Face("book")
+TITLE, NAME, TEXT, BOOK = Face("title"), Face("name"), Face("text"), Face("book")
 
 
 def rect(x, y, w, h, fill, r=0, extra=""):
@@ -168,9 +168,9 @@ def desk():
     save("desk", W, H, "A desk at night in Indore. In the city outside, lit apartment windows spell SALAJ.", css, defs, b)
 
 
-def window(name, title, line, light, drape, css, scene, face=TITLE, size=47):
+def window(name, title, line, light, drape, css, scene):
     """One lit window in a night-time wall. The scene is drawn in a 400 x 200 box."""
-    W, H = 480, 352
+    W, H = 480, 346
     b = [rect(0, 0, W, H, NIGHT)]
     defs = f'<radialGradient id="halo"><stop offset="0" stop-color="{light}" stop-opacity=".38"/><stop offset=".55" stop-color="{light}" stop-opacity=".16"/><stop offset="1" stop-color="{light}" stop-opacity="0"/></radialGradient>'
     b += ['<ellipse cx="240" cy="130" rx="330" ry="200" fill="url(#halo)"/>',
@@ -179,7 +179,7 @@ def window(name, title, line, light, drape, css, scene, face=TITLE, size=47):
     for flip in ("", ' transform="matrix(-1 0 0 1 480 0)"'):
         b.append(f'<g{flip}><path d="M40 30H92Q90 104 58 136Q66 186 72 230H40Z" fill="{drape}"/><path d="M54 30Q56 96 47 134M72 30Q72 92 54 132M50 144Q52 190 50 230M60 146Q63 190 62 230" fill="none" stroke="{INK}" stroke-width="2" opacity=".22"/><rect x="38" y="131" width="24" height="8" rx="4" fill="{PAPER}"/></g>')
     b += [rect(36, 24, 408, 7, "#4a3f86", 3), rect(18, 238, 444, 13, "#4a3f86", 3), rect(18, 238, 444, 3, "#6a5db0", 2)]
-    b += [face.path(title, 24, 298, size, PAPER), TEXT.path(line, 24, 336, 31, "#d9d2f3")]
+    b += [NAME.path(title, 28, 292, 35, PAPER), TEXT.path(line, 28, 324, 26, "#c3bbe4")]
     save(name, W, H, f"{title}: {line}", css, defs, b, 18)
 
 
@@ -229,7 +229,7 @@ def club():
         s.append(f'<g class="up u{i}">{rect(x, 200 - h, 80, h + 2, c)}{TITLE.path(n, x + 40, 200 - h + 46, 40, PAPER, "middle")}</g>')
     css += ".cup{animation:cup 9s infinite}@keyframes cup{0%,33%{opacity:0;transform:translateY(-14px);animation-timing-function:cubic-bezier(.23,1,.32,1)}39%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}"
     s.append('<g class="cup">' + stroke("M178 34H166Q166 54 184 54M218 34H230Q230 54 212 54", "#a3571f", 5) + '<path d="M176 24H220V38Q220 60 198 60Q176 60 176 38Z" fill="#ffcf73"/>' + rect(194, 58, 8, 10, "#ffcf73") + rect(182, 67, 32, 8, "#a3571f", 2) + "</g>")
-    window("club", "Chaos Computer Club India", "Contests for our campus club", SKY, "#6d78d6", css, s, NARROW, 42)
+    window("club", "Chaos Computer Club India", "Contests for our campus club", SKY, "#6d78d6", css, s)
 
 
 def stack():
